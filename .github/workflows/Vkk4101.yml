@@ -19,7 +19,6 @@ jobs:
       - name: Extract ZIP if present & Locate Project Root
         id: locate
         run: |
-          # Unzip any zip file in the root directory if settings.gradle.kts isn't there yet
           if [ ! -f "settings.gradle.kts" ] && [ ! -f "settings.gradle" ]; then
             ZIP_FILE=$(find . -maxdepth 2 -name "*.zip" | head -n 1)
             if [ -n "$ZIP_FILE" ]; then
@@ -28,7 +27,6 @@ jobs:
             fi
           fi
 
-          # Find the folder containing settings.gradle.kts or settings.gradle
           PROJECT_DIR=$(find . -maxdepth 3 \( -name "settings.gradle.kts" -o -name "settings.gradle" \) -printf "%h\n" | head -n 1)
           
           if [ -z "$PROJECT_DIR" ]; then
@@ -49,7 +47,7 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.7'
+          gradle-version: '8.9'
 
       - name: Run Lint & Unit Tests
         working-directory: ${{ steps.locate.outputs.project_dir }}
